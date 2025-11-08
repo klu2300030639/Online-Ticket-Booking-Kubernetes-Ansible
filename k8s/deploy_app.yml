@@ -1,0 +1,18 @@
+- name: Deploy Online Ticket Booking Application on Kubernetes
+  hosts: localhost
+  tasks:
+    - name: Apply MySQL Deployment
+      command: kubectl apply -f /home/aryan/ticket-booking/online-ticket-booking-main/k8s/mysql-deployment.yaml
+
+    - name: Apply Backend Deployment
+      command: kubectl apply -f /home/aryan/ticket-booking/online-ticket-booking-main/k8s/backend-deployment.yaml
+
+    - name: Apply Frontend Deployment
+      command: kubectl apply -f /home/aryan/ticket-booking/online-ticket-booking-main/k8s/frontend-deployment.yaml
+
+    - name: Verify running pods
+      command: kubectl get pods
+      register: pod_status
+
+    - debug:
+        msg: "{{ pod_status.stdout }}"

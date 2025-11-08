@@ -1,0 +1,23 @@
+version: '3.8'
+services:
+  backend:
+    image: ticket-backend
+    container_name: ticket-backend
+    ports:
+      - "8080:8080"
+    networks:
+      - ticket-network
+
+  frontend:
+    image: ticket-frontend
+    container_name: ticket-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - ticket-network
+
+networks:
+  ticket-network:
+    driver: bridge
